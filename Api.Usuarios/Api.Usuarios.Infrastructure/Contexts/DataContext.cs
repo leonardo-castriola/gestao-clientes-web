@@ -1,8 +1,5 @@
 ﻿using Api.Usuarios.Infrastructure.Mappings;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Api.Usuarios.Infrastructure.Contexts
 {

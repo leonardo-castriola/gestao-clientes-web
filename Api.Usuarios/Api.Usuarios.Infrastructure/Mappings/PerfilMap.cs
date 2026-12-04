@@ -1,9 +1,6 @@
 ﻿using Api.Usuarios.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Api.Usuarios.Infrastructure.Mappings
 {
@@ -11,13 +8,10 @@ namespace Api.Usuarios.Infrastructure.Mappings
     {
         public void Configure(EntityTypeBuilder<Perfil> builder)
         {
-            //Nome da tabela
             builder.ToTable("PERFIS");
 
-            //Chave primária
             builder.HasKey(p => p.Id);
 
-            //Mapear os campos da tabela
             builder.Property(p => p.Id)
                 .HasColumnName("ID");
 
@@ -26,7 +20,6 @@ namespace Api.Usuarios.Infrastructure.Mappings
                 .HasMaxLength(25)
                 .IsRequired();
 
-            //Definir o campo NOME como unico
             builder.HasIndex(p => p.Nome)
                 .IsUnique();
         }

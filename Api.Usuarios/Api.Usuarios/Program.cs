@@ -1,15 +1,22 @@
+using Api.Usuarios.Application.Helpers;
+using Api.Usuarios.Application.Services;
+using Api.Usuarios.Infrastructure.Contexts;
+using Api.Usuarios.Infrastructure.Repositories;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-// Configuração do CORS para dar permissão do frontend Angular
-builder.Services.AddCors(options => {
+builder.Services.AddScoped<DataContext>();
+builder.Services.AddScoped<UsuarioRepository>();
+builder.Services.AddScoped<PerfilRepository>();
+builder.Services.AddSingleton<JwtTokenHelper>();
+builder.Services.AddScoped<UsuarioService>();
+
+builder.Services.AddCors(options =>
+{
     options.AddPolicy("DefaultPolicy", policy =>
     {
         policy.WithOrigins("http://localhost:4200")
@@ -20,20 +27,11 @@ builder.Services.AddCors(options => {
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-//if (app.Environment.IsDevelopment())
-//{
-    app.MapOpenApi();
-//}
+app.MapOpenApi();
 
-//Configurando a documentação do Scalar
-app.MapScalarApiReference
-    (options => options.WithTheme(ScalarTheme.BluePlanet));
+app.MapScalarApiReference(options => options.WithTheme(ScalarTheme.BluePlanet));
 
-//Habilitando a politica do CORS
 app.UseCors("DefaultPolicy");
-
-app.UseAuthorization();
 
 app.MapControllers();
 

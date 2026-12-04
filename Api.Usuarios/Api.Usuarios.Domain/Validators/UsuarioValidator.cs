@@ -1,8 +1,5 @@
 ﻿using Api.Usuarios.Domain.Entities;
 using FluentValidation;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Api.Usuarios.Domain.Validators
 {

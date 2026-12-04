@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Api.Usuarios.Domain.Entities
+﻿namespace Api.Usuarios.Domain.Entities
 {
     public class Usuario
     {
@@ -13,10 +9,6 @@ namespace Api.Usuarios.Domain.Entities
         public DateTime DataCadastro { get; set; } = DateTime.Now;
         public Guid PerfilId { get; set; }
 
-        #region Relacionamentos
-
         public Perfil? Perfil { get; set; }
-
-        #endregion
     }
 }

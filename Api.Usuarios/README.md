@@ -25,7 +25,7 @@ Api.Usuarios/
 │   └── Services/UsuarioService.cs
 ├── Api.Usuarios.Domain/              # Entidades e validações de domínio
 │   ├── Entities/ (Usuario, Perfil)
-│   └── Validators/ (UsuarioValidator, PerfilValidator)
+│   └── Validators/ (UsuarioValidator)
 ├── Api.Usuarios.Infrastructure/      # Persistência (EF Core, Mappings, Migrations, Repositories)
 │   ├── Contexts/DataContext.cs
 │   ├── Mappings/

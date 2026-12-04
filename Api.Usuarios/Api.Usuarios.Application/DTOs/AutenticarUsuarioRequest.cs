@@ -1,11 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Api.Usuarios.Application.DTOs
+﻿namespace Api.Usuarios.Application.DTOs
 {
     public record AutenticarUsuarioRequest(
-            string email,
-            string senha
-        );
+        string email,
+        string senha
+    );
 }

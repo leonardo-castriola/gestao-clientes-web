@@ -1,6 +1,22 @@
-@Api.Usuarios_HostAddress = http://localhost:5088
+@Api.Usuarios_HostAddress = http://localhost:8080
 
-GET {{Api.Usuarios_HostAddress}}/weatherforecast/
-Accept: application/json
+POST {{Api.Usuarios_HostAddress}}/api/v1/usuario/criar
+Content-Type: application/json
+
+{
+  "nome": "Usuario Teste",
+  "email": "usuario@exemplo.com",
+  "senha": "Password@123"
+}
+
+###
+
+POST {{Api.Usuarios_HostAddress}}/api/v1/usuario/autenticar
+Content-Type: application/json
+
+{
+  "email": "usuario@exemplo.com",
+  "senha": "Password@123"
+}
 
 ###
