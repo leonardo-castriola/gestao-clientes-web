@@ -71,11 +71,21 @@ export const environment = {
 
 ## Como executar
 
-### Pré-requisitos
-- **Node.js** (LTS recomendado) e **npm**
+### Com Docker Compose (recomendado)
+
+```bash
+docker compose up --build -d
+```
+
+A aplicação ficará disponível em `http://localhost:4200/` (servida via Nginx com suporte a rotas SPA).
+
+### Localmente com Node.js / npm
+
+#### Pré-requisitos
+- **Node.js** (LTS / 24+) e **npm**
 - APIs `Api.Usuarios` (porta `8080`) e `Api.Clientes` (porta `8081`) em execução
 
-### Instalação e servidor de desenvolvimento
+#### Instalação e servidor de desenvolvimento
 
 ```bash
 npm install

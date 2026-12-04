@@ -1,0 +1,11 @@
+name: web-angular
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gestao-clientes-frontend
+    ports:
+      - "4200:80"
+    restart: unless-stopped

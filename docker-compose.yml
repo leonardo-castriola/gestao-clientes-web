@@ -1,0 +1,106 @@
+name: gestao-clientes-web
+
+services:
+  sqlserver-usuarios:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: gestao-clientes-sqlserver-usuarios
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+      MSSQL_SA_PASSWORD: "Coti@2026"
+    ports:
+      - "1435:1433"
+    volumes:
+      - sqlserver_usuarios_data:/var/opt/mssql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa
+          -P "$${MSSQL_SA_PASSWORD}" -C -Q "SELECT 1" -b -l 5
+          -o /dev/null || exit 1
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+    networks:
+      usuarios-net:
+        aliases:
+          - sqlserver
+    restart: unless-stopped
+
+  api-usuarios:
+    build:
+      context: ./Api.Usuarios
+      dockerfile: Api.Usuarios/Dockerfile
+    container_name: gestao-clientes-api-usuarios
+    ports:
+      - "8080:8080"
+    depends_on:
+      sqlserver-usuarios:
+        condition: service_healthy
+    networks:
+      - usuarios-net
+    restart: unless-stopped
+
+  sqlserver-clientes:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: gestao-clientes-sqlserver-clientes
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+      MSSQL_SA_PASSWORD: "Coti@2026"
+    ports:
+      - "1434:1433"
+    volumes:
+      - sqlserver_clientes_data:/var/opt/mssql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa
+          -P "$${MSSQL_SA_PASSWORD}" -C -Q "SELECT 1" -b -l 5
+          -o /dev/null || exit 1
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+    networks:
+      clientes-net:
+        aliases:
+          - sqlserver
+    restart: unless-stopped
+
+  api-clientes:
+    build:
+      context: ./Api.Clientes/Api.Clientes
+      dockerfile: Dockerfile
+    container_name: gestao-clientes-api-clientes
+    ports:
+      - "8081:8081"
+    depends_on:
+      sqlserver-clientes:
+        condition: service_healthy
+    networks:
+      - clientes-net
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./WebAngular
+      dockerfile: Dockerfile
+    container_name: gestao-clientes-frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - api-usuarios
+      - api-clientes
+    restart: unless-stopped
+
+networks:
+  usuarios-net:
+  clientes-net:
+
+volumes:
+  sqlserver_usuarios_data:
+  sqlserver_clientes_data:

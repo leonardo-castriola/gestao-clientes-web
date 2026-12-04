@@ -21,36 +21,50 @@ O repositório é composto por três projetos independentes que trabalham integr
 
 ## Como executar o sistema completo
 
-### 1. Subir a API de Usuários (Docker)
+### Opção 1: Subir tudo com um único Docker Compose (recomendado)
+
+Na raiz do repositório, execute:
+
+```bash
+docker compose up --build -d
+```
+
+Esse comando sobe toda a stack integrada:
+- **Frontend (`WebAngular` via Nginx):** `http://localhost:4200`
+- **Api.Usuarios:** `http://localhost:8080` (Scalar UI em `http://localhost:8080/scalar/v1`)
+- **Api.Clientes:** `http://localhost:8081` (Swagger UI em `http://localhost:8081/swagger`)
+- **SQL Server (Usuários):** `localhost:1435`
+- **SQL Server (Clientes):** `localhost:1434`
+
+> Na primeira execução, lembre-se de aplicar as migrations da `Api.Usuarios` e executar [`Api.Clientes/Script.sql`](./Api.Clientes/Script.sql) no banco de clientes.
+
+### Opção 2: Subir os projetos separadamente
+
+#### 1. API de Usuários (Docker)
 
 ```bash
 cd Api.Usuarios
 docker compose up --build -d
 ```
 
-- API disponível em `http://localhost:8080` (documentação Scalar em `http://localhost:8080/scalar/v1`)
-- SQL Server na porta `1435`
-
-### 2. Subir a API de Clientes (Docker)
+#### 2. API de Clientes (Docker)
 
 ```bash
 cd Api.Clientes
 docker compose up --build -d
 ```
 
-- API disponível em `http://localhost:8081` (documentação Swagger em `http://localhost:8081/swagger`)
-- SQL Server na porta `1434`
-- Execute o script [`Api.Clientes/Script.sql`](./Api.Clientes/Script.sql) no banco para criar a tabela `CLIENTES`.
-
-### 3. Iniciar o Front-end Angular
+#### 3. Front-end Angular (Docker ou local)
 
 ```bash
 cd WebAngular
+# Via Docker:
+docker compose up --build -d
+
+# Ou localmente com Node.js:
 npm install
 npm start
 ```
-
-- Aplicação web disponível em `http://localhost:4200`
 
 ## Pré-requisitos
 
