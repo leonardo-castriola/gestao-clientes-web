@@ -1,68 +1,41 @@
-import { CommonModule } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
-import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { environment } from '../../../environments/environment';
-import { CriptografiaService } from '../../services/criptografia.service';
+import { AuthService, SENHA_PATTERN } from '../../services/auth.service';
 
 @Component({
-  imports: [
-    CommonModule,
-    FormsModule,
-    ReactiveFormsModule,
-    RouterLink
-  ],
+  imports: [ReactiveFormsModule, RouterLink],
   selector: 'app-autenticar-usuario',
-  styleUrl: './autenticar-usuario.css',
   templateUrl: './autenticar-usuario.html',
 })
 export class AutenticarUsuario {
+  protected readonly mensagemErro = signal('');
 
-  //Atributos
-  private mensagemErro = signal('');
-
-  //injeção de dependência de um objeto de HttpClient
-  private http = inject(HttpClient);
+  private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
 
-  //injeção de dependência de um objeto de CriptografiaService
-  private crypto = inject(CriptografiaService);
-
-  //estrutura do formulário
   formulario = new FormGroup({
-    email : new FormControl('', [
-      Validators.required,
-      Validators.email
-    ]),
-    senha : new FormControl('', [
-      Validators.required,
-      Validators.pattern(/^(?=.*\p{Lu})(?=.*\p{Ll})(?=.*[0-9])(?=.*[\p{P}\p{S}])\S{8,}$/u)
-    ])
+    email: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.email],
+    }),
+    senha: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.pattern(SENHA_PATTERN)],
+    }),
   });
 
-  //função executada no SUBMIT do formulário
-  autenticar() {
-    
-    //Fazendo uma requisição para a API de usuários
-    this.http.post(`${environment.apiUsuarios}/usuario/autenticar`, this.formulario.value)
-      .subscribe({ //aguardando o retorno da API
-        next: (data : any) => { //resposta de sucesso
+  autenticar(): void {
+    this.mensagemErro.set('');
 
-          //Criptografar os dados obtidos da API
-          this.crypto.encrypt(data)
-            .then((resultado) => {
-                
-                //Salvar os dados do usuário autenticado na sessão do navegador
-                sessionStorage.setItem('usuario', resultado);
-
-                //Redirecionar para a página de dashboard
-                void this.router.navigateByUrl('/dashboard');
-            });          
-        },
-        error: (e) => { //resposta de erro
-          this.mensagemErro.set(e.error.message);
-        }
-      })
+    this.auth.autenticar(this.formulario.getRawValue()).subscribe({
+      next: async (data) => {
+        await this.auth.salvarSessao(data);
+        void this.router.navigateByUrl('/dashboard');
+      },
+      error: (e) => {
+        this.mensagemErro.set(e.error?.message ?? 'Erro ao autenticar usuário.');
+      },
+    });
   }
 }

@@ -2,7 +2,7 @@ import { HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { catchError, defer, of, switchMap } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { CriptografiaService } from '../services/criptografia.service';
+import { AuthService } from '../services/auth.service';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const rotaClientes = `${environment.apiClientes}/clientes`;
@@ -12,20 +12,16 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     return next(req);
   }
 
-  const criptografia = inject(CriptografiaService);
+  const auth = inject(AuthService);
 
-  return defer(async () => {
-    const conteudo = sessionStorage.getItem('usuario');
-    if (!conteudo) return null;
-
-    const sessao = await criptografia.decrypt<{ accessToken?: string }>(conteudo);
-    return sessao?.accessToken?.trim() || null;
-  }).pipe(
+  return defer(() => auth.obterToken()).pipe(
     catchError(() => of(null)),
-    switchMap(token =>
-      next(token
-        ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } })
-        : req)
-    )
+    switchMap((token) =>
+      next(
+        token
+          ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } })
+          : req,
+      ),
+    ),
   );
 };

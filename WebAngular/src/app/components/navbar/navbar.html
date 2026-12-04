@@ -1,0 +1,58 @@
+<header class="border-b border-blue-900 bg-slate-900">
+  <div
+    class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-8"
+  >
+    <a
+      routerLink="/dashboard"
+      class="text-xl font-bold tracking-tight text-blue-400"
+    >
+      WebAngular
+    </a>
+
+    <nav aria-label="Menu principal" class="flex flex-wrap items-center gap-2">
+      <a
+        routerLink="/dashboard"
+        [attr.aria-current]="ativa() === 'dashboard' ? 'page' : null"
+        [class]="
+          ativa() === 'dashboard'
+            ? 'rounded-lg bg-blue-950 px-3 py-2 text-sm font-semibold text-blue-300'
+            : 'rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800'
+        "
+      >
+        Dashboard
+      </a>
+
+      <a
+        routerLink="/cadastrar-cliente"
+        [attr.aria-current]="ativa() === 'cadastrar-cliente' ? 'page' : null"
+        [class]="
+          ativa() === 'cadastrar-cliente'
+            ? 'rounded-lg bg-blue-950 px-3 py-2 text-sm font-semibold text-blue-300'
+            : 'rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800'
+        "
+      >
+        Cadastrar cliente
+      </a>
+
+      <a
+        routerLink="/consultar-clientes"
+        [attr.aria-current]="ativa() === 'consultar-clientes' ? 'page' : null"
+        [class]="
+          ativa() === 'consultar-clientes'
+            ? 'rounded-lg bg-blue-950 px-3 py-2 text-sm font-semibold text-blue-300'
+            : 'rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800'
+        "
+      >
+        Consultar clientes
+      </a>
+    </nav>
+
+    <button
+      type="button"
+      (click)="logout()"
+      class="cursor-pointer rounded-lg border border-slate-600 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
+    >
+      Sair da conta
+    </button>
+  </div>
+</header>

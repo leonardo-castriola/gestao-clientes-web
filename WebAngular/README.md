@@ -33,6 +33,9 @@ WebAngular/
 │   └── specify.md
 ├── src/
 │   ├── app/
+│   │   ├── components/
+│   │   │   ├── cliente-form/         # Formulário reutilizável de cadastro/edição
+│   │   │   └── navbar/               # Cabeçalho e navegação compartilhados
 │   │   ├── guards/
 │   │   │   └── auth.guard.ts
 │   │   ├── interceptors/
@@ -45,6 +48,8 @@ WebAngular/
 │   │   │   ├── dashboard/
 │   │   │   └── editar-cliente/
 │   │   ├── services/
+│   │   │   ├── auth.service.ts       # Autenticação, sessão criptografada e logout
+│   │   │   ├── cliente.service.ts    # Integração HTTP com Api.Clientes
 │   │   │   └── criptografia.service.ts
 │   │   ├── app.config.ts
 │   │   └── app.routes.ts
@@ -52,6 +57,9 @@ WebAngular/
 │       ├── environment.development.ts
 │       └── environment.ts
 ├── angular.json
+├── Dockerfile
+├── nginx.conf
+├── docker-compose.yml
 └── package.json
 ```
 

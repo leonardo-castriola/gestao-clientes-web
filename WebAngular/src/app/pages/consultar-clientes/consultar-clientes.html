@@ -1,48 +1,5 @@
 <div class="min-h-dvh bg-slate-950 text-slate-100">
-  <header class="border-b border-blue-900 bg-slate-900">
-    <div
-      class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-8"
-    >
-      <a
-        routerLink="/dashboard"
-        class="text-xl font-bold tracking-tight text-blue-400"
-      >
-        WebAngular
-      </a>
-
-      <nav aria-label="Menu principal" class="flex flex-wrap items-center gap-2">
-        <a
-          routerLink="/dashboard"
-          class="rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800"
-        >
-          Dashboard
-        </a>
-
-        <a
-          routerLink="/cadastrar-cliente"
-          class="rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800"
-        >
-          Cadastrar cliente
-        </a>
-
-        <a
-          routerLink="/consultar-clientes"
-          aria-current="page"
-          class="rounded-lg bg-blue-950 px-3 py-2 text-sm font-semibold text-blue-300"
-        >
-          Consultar clientes
-        </a>
-      </nav>
-
-      <button
-        type="button"
-        (click)="logout()"
-        class="cursor-pointer rounded-lg border border-slate-600 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
-      >
-        Sair da conta
-      </button>
-    </div>
-  </header>
+  <app-navbar ativa="consultar-clientes" />
 
   <main class="mx-auto max-w-6xl px-4 py-10 sm:px-8">
     <section
@@ -69,9 +26,12 @@
       </header>
 
       @if (mensagemErro()) {
-      <div role="alert" class="mb-5 rounded-lg border border-red-700 bg-red-950 px-4 py-3 text-sm text-red-200">
-        {{ mensagemErro() }}
-      </div>
+        <div
+          role="alert"
+          class="mb-5 rounded-lg border border-red-700 bg-red-950 px-4 py-3 text-sm text-red-200"
+        >
+          {{ mensagemErro() }}
+        </div>
       }
 
       <div class="overflow-x-auto rounded-xl border border-slate-700">
@@ -96,36 +56,32 @@
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-700 text-sm text-slate-200">
-
-            @for(item of clientes(); track item.id) {
-
-            <tr class="hover:bg-slate-800/60">
-              <td class="px-4 py-4">{{ item.nome | uppercase }}</td>
-              <td class="px-4 py-4">{{ item.email }}</td>
-              <td class="px-4 py-4">{{ item.cpf }}</td>
-              <td class="px-4 py-4">{{ item.dataCadastro | date : 'dd/MM/yyyy' }}</td>
-              <td class="px-4 py-4">
-                <div class="flex flex-wrap gap-2">
-                  <a
-                    [routerLink]="['/editar-cliente']"
-                    [queryParams]="{ id: item.id }"
-                    class="cursor-pointer rounded-lg border border-blue-700 px-3 py-2 text-sm font-semibold text-blue-300 hover:bg-blue-950"
-                  >
-                    Editar
-                  </a>
-                  <button
-                    type="button"
-                    (click)="excluirCliente(item.id)"
-                    class="cursor-pointer rounded-lg border border-red-700 px-3 py-2 text-sm font-semibold text-red-300 hover:bg-red-950"
-                  >
-                    Excluir
-                  </button>
-                </div>
-              </td>
-            </tr>
-
+            @for (item of clientes(); track item.id) {
+              <tr class="hover:bg-slate-800/60">
+                <td class="px-4 py-4">{{ item.nome | uppercase }}</td>
+                <td class="px-4 py-4">{{ item.email }}</td>
+                <td class="px-4 py-4">{{ item.cpf }}</td>
+                <td class="px-4 py-4">{{ item.dataCadastro | date : 'dd/MM/yyyy' }}</td>
+                <td class="px-4 py-4">
+                  <div class="flex flex-wrap gap-2">
+                    <a
+                      [routerLink]="['/editar-cliente']"
+                      [queryParams]="{ id: item.id }"
+                      class="cursor-pointer rounded-lg border border-blue-700 px-3 py-2 text-sm font-semibold text-blue-300 hover:bg-blue-950"
+                    >
+                      Editar
+                    </a>
+                    <button
+                      type="button"
+                      (click)="excluirCliente(item.id)"
+                      class="cursor-pointer rounded-lg border border-red-700 px-3 py-2 text-sm font-semibold text-red-300 hover:bg-red-950"
+                    >
+                      Excluir
+                    </button>
+                  </div>
+                </td>
+              </tr>
             }
-
           </tbody>
         </table>
       </div>

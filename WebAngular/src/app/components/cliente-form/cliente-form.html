@@ -1,0 +1,63 @@
+<form [formGroup]="form()" (ngSubmit)="enviar.emit()" class="space-y-5">
+  <div>
+    <label for="nome" class="mb-2 block text-sm font-medium text-slate-200">
+      Nome
+    </label>
+    <input
+      id="nome"
+      name="nome"
+      formControlName="nome"
+      type="text"
+      autocomplete="name"
+      placeholder="Digite o nome do cliente"
+      class="w-full rounded-lg border border-slate-600 bg-slate-950 px-4 py-3 text-white placeholder:text-slate-500 focus:border-blue-400 focus:outline-2 focus:outline-blue-400"
+    />
+  </div>
+
+  <div>
+    <label for="email" class="mb-2 block text-sm font-medium text-slate-200">
+      E-mail
+    </label>
+    <input
+      id="email"
+      name="email"
+      formControlName="email"
+      type="email"
+      autocomplete="email"
+      placeholder="cliente@exemplo.com"
+      class="w-full rounded-lg border border-slate-600 bg-slate-950 px-4 py-3 text-white placeholder:text-slate-500 focus:border-blue-400 focus:outline-2 focus:outline-blue-400"
+    />
+  </div>
+
+  <div>
+    <label for="cpf" class="mb-2 block text-sm font-medium text-slate-200">
+      CPF
+    </label>
+    <input
+      id="cpf"
+      name="cpf"
+      formControlName="cpf"
+      type="text"
+      inputmode="numeric"
+      autocomplete="off"
+      placeholder="000.000.000-00"
+      class="w-full rounded-lg border border-slate-600 bg-slate-950 px-4 py-3 text-white placeholder:text-slate-500 focus:border-blue-400 focus:outline-2 focus:outline-blue-400"
+    />
+  </div>
+
+  <div class="flex flex-wrap justify-end gap-3 pt-2">
+    <a
+      routerLink="/consultar-clientes"
+      class="rounded-lg border border-slate-600 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800"
+    >
+      {{ textoCancelar() }}
+    </a>
+    <button
+      type="submit"
+      [disabled]="form().invalid || desabilitarEnvio()"
+      class="cursor-pointer rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400"
+    >
+      {{ textoBotao() }}
+    </button>
+  </div>
+</form>
