@@ -1,0 +1,94 @@
+<div class="min-h-dvh bg-slate-950 text-slate-100">
+  <header class="border-b border-blue-900 bg-slate-900">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-8">
+      <a routerLink="/dashboard" class="text-xl font-bold tracking-tight text-blue-400">
+        WebAngular
+      </a>
+
+      <nav aria-label="Menu principal" class="flex flex-wrap items-center gap-2">
+        <a routerLink="/dashboard" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800">
+          Dashboard
+        </a>
+
+        <a routerLink="/cadastrar-cliente" aria-current="page"
+          class="rounded-lg bg-blue-950 px-3 py-2 text-sm font-semibold text-blue-300">
+          Cadastrar cliente
+        </a>
+
+        <a routerLink="/consultar-clientes"
+          class="rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800">
+          Consultar clientes
+        </a>
+      </nav>
+
+      <button type="button" (click)="logout()"
+        class="cursor-pointer rounded-lg border border-slate-600 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">
+        Sair da conta
+      </button>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-10 sm:px-8">
+    <section aria-labelledby="titulo-cadastro-cliente"
+      class="rounded-2xl border border-blue-900 bg-slate-900 p-6 sm:p-8">
+      <header class="mb-8">
+        <p class="mb-2 text-sm font-semibold text-blue-400">Clientes</p>
+        <h1 id="titulo-cadastro-cliente" class="text-3xl font-bold tracking-tight">
+          Cadastrar cliente
+        </h1>
+      </header>
+
+      @if (mensagemSucesso()) {
+      <div role="status" class="mb-5 rounded-lg border border-green-700 bg-green-950 px-4 py-3 text-sm text-green-200">
+        {{ mensagemSucesso() }}
+      </div>
+      }
+
+      @if (mensagemErro()) {
+      <div role="alert" class="mb-5 rounded-lg border border-red-700 bg-red-950 px-4 py-3 text-sm text-red-200">
+        {{ mensagemErro() }}
+      </div>
+      }
+
+      <form [formGroup]="formCadastro" (ngSubmit)="cadastrarCliente()" class="space-y-5">
+        <div>
+          <label for="nome" class="mb-2 block text-sm font-medium text-slate-200">
+            Nome
+          </label>
+          <input id="nome" name="nome" formControlName="nome" type="text" autocomplete="name"
+            placeholder="Digite o nome do cliente"
+            class="w-full rounded-lg border border-slate-600 bg-slate-950 px-4 py-3 text-white placeholder:text-slate-500 focus:border-blue-400 focus:outline-2 focus:outline-blue-400" />
+        </div>
+
+        <div>
+          <label for="email" class="mb-2 block text-sm font-medium text-slate-200">
+            E-mail
+          </label>
+          <input id="email" name="email" formControlName="email" type="email" autocomplete="email"
+            placeholder="cliente@exemplo.com"
+            class="w-full rounded-lg border border-slate-600 bg-slate-950 px-4 py-3 text-white placeholder:text-slate-500 focus:border-blue-400 focus:outline-2 focus:outline-blue-400" />
+        </div>
+
+        <div>
+          <label for="cpf" class="mb-2 block text-sm font-medium text-slate-200">
+            CPF
+          </label>
+          <input id="cpf" name="cpf" formControlName="cpf" type="text" inputmode="numeric" autocomplete="off"
+            placeholder="000.000.000-00"
+            class="w-full rounded-lg border border-slate-600 bg-slate-950 px-4 py-3 text-white placeholder:text-slate-500 focus:border-blue-400 focus:outline-2 focus:outline-blue-400" />
+        </div>
+
+        <div class="flex flex-wrap justify-end gap-3 pt-2">
+          <a routerLink="/consultar-clientes"
+            class="rounded-lg border border-slate-600 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800">
+            Cancelar
+          </a>
+          <button type="submit" [disabled]="formCadastro.invalid"
+            class="cursor-pointer rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400">
+            Cadastrar cliente
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+</div>

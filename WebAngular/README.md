@@ -1,0 +1,95 @@
+# WebAngular
+
+Aplicação front-end desenvolvida com **Angular 22**, **TypeScript** e **Tailwind CSS 4** para gestão de clientes e controle de acesso de usuários, integrada às APIs `Api.Usuarios` e `Api.Clientes`.
+
+## Tecnologias utilizadas
+
+- **Angular 22** (Standalone Components, Signals, Router, Reactive/Template Forms, HttpClient)
+- **TypeScript 6**
+- **Tailwind CSS 4** (`@tailwindcss/postcss`)
+- **RxJS 7**
+- **Web Crypto API (AES-GCM)** para criptografia dos dados de sessão no `sessionStorage`
+- **Vitest 5** para testes unitários
+
+## Funcionalidades
+
+- **Autenticação de usuários (`/autenticar-usuario`):** login integrado à `Api.Usuarios` com armazenamento criptografado do token JWT em `sessionStorage`.
+- **Criação de conta (`/criar-usuario`):** cadastro de novos usuários com perfil `Operador`.
+- **Dashboard (`/dashboard`):** tela inicial autenticada com saudação, perfil do usuário e navegação principal.
+- **Gestão de clientes:**
+  - Cadastro de clientes (`/cadastrar-cliente`)
+  - Consulta e exclusão de clientes (`/consultar-clientes`)
+  - Edição de clientes (`/editar-cliente`)
+- **Segurança no cliente:**
+  - `AuthGuard` (`src/app/guards/auth.guard.ts`): protege as rotas privadas validando a presença do `accessToken` descriptografado.
+  - `authInterceptor` (`src/app/interceptors/auth.interceptor.ts`): injeta automaticamente o cabeçalho `Authorization: Bearer <token>` nas requisições destinadas à `Api.Clientes`.
+  - `CriptografiaService` (`src/app/services/criptografia.service.ts`): criptografa e descriptografa os dados da sessão utilizando AES-GCM.
+
+## Estrutura de pastas
+
+```text
+WebAngular/
+├── docs/
+│   └── specify.md
+├── src/
+│   ├── app/
+│   │   ├── guards/
+│   │   │   └── auth.guard.ts
+│   │   ├── interceptors/
+│   │   │   └── auth.interceptor.ts
+│   │   ├── pages/
+│   │   │   ├── autenticar-usuario/
+│   │   │   ├── cadastrar-cliente/
+│   │   │   ├── consultar-clientes/
+│   │   │   ├── criar-usuario/
+│   │   │   ├── dashboard/
+│   │   │   └── editar-cliente/
+│   │   ├── services/
+│   │   │   └── criptografia.service.ts
+│   │   ├── app.config.ts
+│   │   └── app.routes.ts
+│   └── environments/
+│       ├── environment.development.ts
+│       └── environment.ts
+├── angular.json
+└── package.json
+```
+
+## Configuração de ambiente
+
+Em `src/environments/environment.development.ts`, as URLs das APIs estão configuradas para o ambiente local/Docker:
+
+```ts
+export const environment = {
+  apiUsuarios: 'http://localhost:8080/api/v1',
+  apiClientes: 'http://localhost:8081/api/v1',
+  secretKey: '<chave-base64-aes-gcm>',
+};
+```
+
+> Para build de produção, preencha também o arquivo `src/environments/environment.ts`.
+
+## Como executar
+
+### Pré-requisitos
+- **Node.js** (LTS recomendado) e **npm**
+- APIs `Api.Usuarios` (porta `8080`) e `Api.Clientes` (porta `8081`) em execução
+
+### Instalação e servidor de desenvolvimento
+
+```bash
+npm install
+npm start
+```
+
+A aplicação ficará disponível em `http://localhost:4200/`.
+
+### Outros comandos úteis
+
+```bash
+# Build de produção
+npm run build
+
+# Executar testes unitários (Vitest)
+npm test
+```
