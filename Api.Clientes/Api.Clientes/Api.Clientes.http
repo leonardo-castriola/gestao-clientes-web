@@ -1,6 +1,17 @@
-@Api.Clientes_HostAddress = http://localhost:5185
+@Api.Clientes_HostAddress = http://localhost:8081
 
-GET {{Api.Clientes_HostAddress}}/weatherforecast/
+GET {{Api.Clientes_HostAddress}}/api/v1/clientes
 Accept: application/json
+
+###
+
+POST {{Api.Clientes_HostAddress}}/api/v1/clientes
+Content-Type: application/json
+
+{
+  "nome": "João da Silva",
+  "email": "joao.silva@exemplo.com",
+  "cpf": "123.456.789-00"
+}
 
 ###

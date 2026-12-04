@@ -4,24 +4,24 @@ using Microsoft.Data.SqlClient;
 
 namespace Api.Clientes.Repositories
 {
-    public class ClienteRepository (string connectionString)
+    public class ClienteRepository(string connectionString)
     {
+        private SqlConnection CriarConexao() => new(connectionString);
+
         public void Inserir(Cliente cliente)
         {
-            var sql = """
+            const string sql = """
                     INSERT INTO CLIENTES (ID, NOME, EMAIL, CPF, DATACADASTRO)
                     VALUES (@Id, @Nome, @Email, @Cpf, @DataCadastro)
                 """;
 
-            using (var connection = new SqlConnection(connectionString))
-            {
-                connection.Execute(sql, cliente);
-            }
+            using var connection = CriarConexao();
+            connection.Execute(sql, cliente);
         }
 
         public void Atualizar(Cliente cliente)
         {
-            var sql = """
+            const string sql = """
                     UPDATE CLIENTES
                     SET
                         NOME = @Nome,
@@ -31,49 +31,41 @@ namespace Api.Clientes.Repositories
                         ID = @Id
                 """;
 
-            using (var connection = new SqlConnection(connectionString))
-            {
-                connection.Execute(sql, cliente);
-            }
+            using var connection = CriarConexao();
+            connection.Execute(sql, cliente);
         }
 
         public void Excluir(Guid id)
         {
-            var sql = """
+            const string sql = """
                     DELETE FROM CLIENTES
                     WHERE ID = @Id
                 """;
 
-            using (var connection = new SqlConnection(connectionString))
-            {
-                connection.Execute(sql, new { @Id = id });
-            }
+            using var connection = CriarConexao();
+            connection.Execute(sql, new { Id = id });
         }
 
         public List<Cliente> ObterTodos()
         {
-            var sql = """
+            const string sql = """
                     SELECT * FROM CLIENTES
                     ORDER BY NOME
                 """;
 
-            using (var connection = new SqlConnection(connectionString))
-            {
-                return connection.Query<Cliente>(sql).ToList();
-            }
+            using var connection = CriarConexao();
+            return connection.Query<Cliente>(sql).ToList();
         }
 
         public Cliente? ObterPorId(Guid id)
         {
-            var sql = """
+            const string sql = """
                     SELECT * FROM CLIENTES
                     WHERE ID = @Id
                 """;
 
-            using (var connection = new SqlConnection(connectionString))
-            {
-                return connection.QuerySingleOrDefault<Cliente>(sql, new { @Id = id });
-            }
+            using var connection = CriarConexao();
+            return connection.QuerySingleOrDefault<Cliente>(sql, new { Id = id });
         }
     }
 }

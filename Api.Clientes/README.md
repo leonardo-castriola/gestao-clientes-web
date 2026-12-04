@@ -8,7 +8,7 @@ API REST desenvolvida em **ASP.NET Core (.NET 10)** com **Dapper** e **SQL Serve
 - **Dapper** (`2.1.89`) para acesso leve e performático a dados
 - **Microsoft.Data.SqlClient** (`7.1.1`)
 - **SQL Server 2022** (container Docker)
-- **Swagger / OpenAPI** (`Swashbuckle.AspNetCore` + `Microsoft.AspNetCore.OpenApi`)
+- **Swagger / OpenAPI** (`Swashbuckle.AspNetCore`)
 - **Docker** e **Docker Compose**
 
 ## Estrutura do projeto
@@ -18,6 +18,8 @@ Api.Clientes/
 ├── Api.Clientes/
 │   ├── Controllers/
 │   │   └── ClienteController.cs      # Endpoints REST de clientes
+│   ├── DTOs/
+│   │   └── ClienteRequest.cs         # DTO de entrada para criação/atualização
 │   ├── Entities/
 │   │   └── Cliente.cs                # Entidade Cliente
 │   ├── Repositories/

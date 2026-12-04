@@ -4,12 +4,12 @@ using Microsoft.OpenApi;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
-builder.Services.AddOpenApi();
 
 #region Configurando a geração da documentação do Swagger
 
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(options => {
+builder.Services.AddSwaggerGen(options =>
+{
     options.SwaggerDoc("v1", new OpenApiInfo
     {
         Title = "API de clientes - COTI Informática",
@@ -24,7 +24,7 @@ builder.Services.AddSwaggerGen(options => {
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
-builder.Services.AddScoped(map => new ClienteRepository(connectionString!));
+builder.Services.AddScoped(_ => new ClienteRepository(connectionString!));
 
 #endregion
 
@@ -55,14 +55,7 @@ app.UseSwaggerUI();
 
 #endregion
 
-//if (app.Environment.IsDevelopment())
-//{
-    app.MapOpenApi();
-//}
-
 app.UseCors("CorsPolicy");
-
-app.UseAuthorization();
 
 app.MapControllers();
 
