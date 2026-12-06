@@ -1,5 +1,12 @@
 # WebAngular
 
+![Frontend Angular 22](https://img.shields.io/badge/Frontend-Angular%2022-DD0031?logo=angular&logoColor=white)
+![Language TypeScript](https://img.shields.io/badge/Language-TypeScript-3178C6?logo=typescript&logoColor=white)
+![Styling Tailwind CSS 4](https://img.shields.io/badge/Styling-Tailwind%20CSS%204-06B6D4?logo=tailwindcss&logoColor=white)
+![Tests Vitest](https://img.shields.io/badge/Tests-Vitest-6E9F18?logo=vitest&logoColor=white)
+![Container Docker](https://img.shields.io/badge/Container-Docker-2496ED?logo=docker&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-007EC6)](../LICENSE)
+
 Aplicação front-end desenvolvida com **Angular 22**, **TypeScript** e **Tailwind CSS 4** para gestão de clientes e controle de acesso de usuários, integrada às APIs `Api.Usuarios` e `Api.Clientes`.
 
 ## Tecnologias utilizadas

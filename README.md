@@ -1,6 +1,14 @@
 # gestao-clientes-web
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+![.NET 10.0](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)
+![Language C#](https://img.shields.io/badge/Language-C%23-239120)
+![Frontend Angular 22](https://img.shields.io/badge/Frontend-Angular%2022-DD0031?logo=angular&logoColor=white)
+![Language TypeScript](https://img.shields.io/badge/Language-TypeScript-3178C6?logo=typescript&logoColor=white)
+![Styling Tailwind CSS 4](https://img.shields.io/badge/Styling-Tailwind%20CSS%204-06B6D4?logo=tailwindcss&logoColor=white)
+![Database SQL Server 2022](https://img.shields.io/badge/Database-SQL%20Server%202022-0078D4)
+![Container Docker](https://img.shields.io/badge/Container-Docker-2496ED?logo=docker&logoColor=white)
+![Tests Vitest](https://img.shields.io/badge/Tests-Vitest-6E9F18?logo=vitest&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-007EC6)](./LICENSE)
 
 Sistema full-stack de gestão de clientes e autenticação de usuários desenvolvido com **Angular 22**, **Tailwind CSS 4**, **.NET 10**, **Dapper**, **Entity Framework Core**, **SQL Server** e **Docker**.
 

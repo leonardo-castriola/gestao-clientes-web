@@ -1,5 +1,13 @@
 # Api.Usuarios
 
+![.NET 10.0](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)
+![Language C#](https://img.shields.io/badge/Language-C%23-239120)
+![ORM EF Core 10](https://img.shields.io/badge/ORM-EF%20Core%2010-512BD4)
+![Auth JWT](https://img.shields.io/badge/Auth-JWT-000000?logo=jsonwebtokens&logoColor=white)
+![Database SQL Server 2022](https://img.shields.io/badge/Database-SQL%20Server%202022-0078D4)
+![Container Docker](https://img.shields.io/badge/Container-Docker-2496ED?logo=docker&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-007EC6)](../LICENSE)
+
 API REST desenvolvida em **ASP.NET Core (.NET 10)** em arquitetura em camadas (Domain, Application, Infrastructure e API) para cadastro e autenticação de usuários com **JWT (JSON Web Token)**, **Entity Framework Core** e **FluentValidation**.
 
 ## Tecnologias utilizadas
