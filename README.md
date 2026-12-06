@@ -1,5 +1,7 @@
 # gestao-clientes-web
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+
 Sistema full-stack de gestão de clientes e autenticação de usuários desenvolvido com **Angular 22**, **Tailwind CSS 4**, **.NET 10**, **Dapper**, **Entity Framework Core**, **SQL Server** e **Docker**.
 
 ## Visão geral da arquitetura
@@ -71,3 +73,7 @@ npm start
 - [Docker](https://www.docker.com/) e Docker Compose
 - [Node.js](https://nodejs.org/) (LTS) e npm
 - [.NET 10 SDK](https://dotnet.microsoft.com/) *(opcional, caso queira rodar as APIs fora do Docker)*
+
+## Licença
+
+Este projeto é software livre distribuído sob a **Licença MIT**. Você pode usar, copiar, modificar e distribuir livremente, mantendo o aviso de copyright. Veja o arquivo [LICENSE](./LICENSE) para mais detalhes.

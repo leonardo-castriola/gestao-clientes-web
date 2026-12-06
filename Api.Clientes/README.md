@@ -82,3 +82,7 @@ dotnet run --project Api.Clientes/Api.Clientes.csproj
 ## CORS
 
 A política de CORS configurada em `appsettings.json` permite requisições a partir de `http://localhost:4200` (front-end Angular).
+
+## Licença
+
+Este projeto está licenciado sob a **Licença MIT** — uso, modificação e distribuição livres. Consulte o arquivo [LICENSE](../LICENSE) na raiz do repositório.

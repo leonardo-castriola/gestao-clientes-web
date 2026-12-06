@@ -78,3 +78,7 @@ dotnet run --project Api.Usuarios/Api.Usuarios.csproj
 ## CORS
 
 Configurado em `Program.cs` para aceitar requisições do front-end Angular em `http://localhost:4200`.
+
+## Licença
+
+Este projeto está licenciado sob a **Licença MIT** — uso, modificação e distribuição livres. Consulte o arquivo [LICENSE](../LICENSE) na raiz do repositório.

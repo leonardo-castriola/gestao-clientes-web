@@ -111,3 +111,7 @@ npm run build
 # Executar testes unitários (Vitest)
 npm test
 ```
+
+## Licença
+
+Este projeto está licenciado sob a **Licença MIT** — uso, modificação e distribuição livres. Consulte o arquivo [LICENSE](../LICENSE) na raiz do repositório.
