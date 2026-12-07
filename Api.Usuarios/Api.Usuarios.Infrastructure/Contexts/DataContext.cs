@@ -5,9 +5,27 @@ namespace Api.Usuarios.Infrastructure.Contexts
 {
     public class DataContext : DbContext
     {
+        private const string DefaultDockerConnection =
+            "Data Source=sqlserver,1433;Initial Catalog=master;User ID=sa;Password=Coti@2026;Encrypt=False";
+
+        public DataContext()
+        {
+        }
+
+        public DataContext(DbContextOptions<DataContext> options) : base(options)
+        {
+        }
+
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer("Data Source=sqlserver,1433;Initial Catalog=master;User ID=sa;Password=Coti@2026;Encrypt=False");
+            if (!optionsBuilder.IsConfigured)
+            {
+                var connectionString =
+                    Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection")
+                    ?? DefaultDockerConnection;
+
+                optionsBuilder.UseSqlServer(connectionString);
+            }
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)

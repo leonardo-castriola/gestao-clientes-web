@@ -8,6 +8,25 @@ namespace Api.Clientes.Repositories
     {
         private SqlConnection CriarConexao() => new(connectionString);
 
+        public void GarantirTabelaCriada()
+        {
+            const string sql = """
+                    IF OBJECT_ID('dbo.CLIENTES', 'U') IS NULL
+                    BEGIN
+                        CREATE TABLE dbo.CLIENTES(
+                            ID           UNIQUEIDENTIFIER PRIMARY KEY,
+                            NOME         VARCHAR(150)     NOT NULL,
+                            EMAIL        VARCHAR(100)     NOT NULL,
+                            CPF          VARCHAR(14)      NOT NULL,
+                            DATACADASTRO DATETIME         DEFAULT GETDATE()
+                        );
+                    END
+                """;
+
+            using var connection = CriarConexao();
+            connection.Execute(sql);
+        }
+
         public void Inserir(Cliente cliente)
         {
             const string sql = """

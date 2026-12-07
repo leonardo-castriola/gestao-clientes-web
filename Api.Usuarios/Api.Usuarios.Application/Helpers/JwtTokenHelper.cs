@@ -4,9 +4,10 @@ using System.Text;
 
 namespace Api.Usuarios.Application.Helpers
 {
-    public class JwtTokenHelper
+    public class JwtTokenHelper(string? key = null)
     {
-        private readonly string _key = "83e22814-ed47-48ee-a0b7-df29aea9c76c";
+        private const string DefaultKey = "83e22814-ed47-48ee-a0b7-df29aea9c76c";
+        private readonly string _key = string.IsNullOrWhiteSpace(key) ? DefaultKey : key;
         private readonly int _expirationInHours = 1;
 
         public string GenerateToken(string email, string perfil)

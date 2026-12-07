@@ -20,6 +20,7 @@ O repositório é composto por três projetos independentes que trabalham integr
 | :--- | :--- | :--- | :--- | :--- |
 | [`Api.Usuarios`](./Api.Usuarios) | API de cadastro e autenticação de usuários com geração de token JWT | .NET 10, EF Core, FluentValidation, JWT, Scalar, SQL Server | `8080` | [README](./Api.Usuarios/README.md) |
 | [`Api.Clientes`](./Api.Clientes) | API REST para CRUD completo de clientes | .NET 10, Dapper, Swagger/OpenAPI, SQL Server | `8081` | [README](./Api.Clientes/README.md) |
+| [`Api.Host`](./Api.Host) | Host unificado das duas APIs para deploy em 1 website (MonsterASP.NET Free) | .NET 10, EF Core, Dapper, Swagger, SQL Server | — | [README](./Api.Host/README.md) |
 | [`WebAngular`](./WebAngular) | Aplicação web responsiva com login, dashboard, proteção de rotas e CRUD de clientes | Angular 22, TypeScript, Tailwind CSS 4, AES-GCM | `4200` | [README](./WebAngular/README.md) |
 
 ## Fluxo da aplicação
@@ -75,6 +76,10 @@ docker compose up --build -d
 npm install
 npm start
 ```
+
+## Deploy gratuito (MonsterASP.NET + Vercel)
+
+O projeto está pronto para publicação gratuita com **MonsterASP.NET Free** (`Api.Host` + SQL Server) e **Vercel** (`WebAngular`). Consulte o passo a passo completo em [`DEPLOY.md`](./DEPLOY.md).
 
 ## Pré-requisitos
 

@@ -12,7 +12,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddScoped<DataContext>();
 builder.Services.AddScoped<UsuarioRepository>();
 builder.Services.AddScoped<PerfilRepository>();
-builder.Services.AddSingleton<JwtTokenHelper>();
+builder.Services.AddSingleton(_ => new JwtTokenHelper(builder.Configuration["Jwt:Key"]));
 builder.Services.AddScoped<UsuarioService>();
 
 builder.Services.AddCors(options =>
