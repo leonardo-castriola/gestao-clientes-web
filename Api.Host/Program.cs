@@ -81,15 +81,22 @@ if (builder.Configuration.GetValue("Database:AutoMigrate", true))
     {
         var dataContext = scope.ServiceProvider.GetRequiredService<DataContext>();
         dataContext.Database.Migrate();
-
-        var clienteRepository = scope.ServiceProvider.GetRequiredService<ClienteRepository>();
-        clienteRepository.GarantirTabelaCriada();
-
-        logger.LogInformation("Banco de dados verificado/migrado com sucesso.");
+        logger.LogInformation("Migrations da Api.Usuarios verificadas com sucesso.");
     }
     catch (Exception ex)
     {
-        logger.LogError(ex, "Falha ao migrar/inicializar o banco de dados na inicialização.");
+        logger.LogError(ex, "Falha ao executar migrations da Api.Usuarios na inicialização.");
+    }
+
+    try
+    {
+        var clienteRepository = scope.ServiceProvider.GetRequiredService<ClienteRepository>();
+        clienteRepository.GarantirTabelaCriada();
+        logger.LogInformation("Tabela CLIENTES verificada com sucesso.");
+    }
+    catch (Exception ex)
+    {
+        logger.LogError(ex, "Falha ao verificar/criar tabela CLIENTES na inicialização.");
     }
 }
 

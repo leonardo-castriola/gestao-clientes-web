@@ -9,8 +9,11 @@
 ![Container Docker](https://img.shields.io/badge/Container-Docker-2496ED?logo=docker&logoColor=white)
 ![Tests Vitest](https://img.shields.io/badge/Tests-Vitest-6E9F18?logo=vitest&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-007EC6)](./LICENSE)
+[![Demo Online](https://img.shields.io/badge/Demo-Online%20(Vercel)-000000?logo=vercel&logoColor=white)](https://gestao-clientes-web.vercel.app)
 
 Sistema full-stack de gestão de clientes e autenticação de usuários desenvolvido com **Angular 22**, **Tailwind CSS 4**, **.NET 10**, **Dapper**, **Entity Framework Core**, **SQL Server** e **Docker**.
+
+> **Aplicação publicada:** [https://gestao-clientes-web.vercel.app](https://gestao-clientes-web.vercel.app) · **API (Swagger):** [gestaodeclientes.runasp.net/swagger](https://gestaodeclientes.runasp.net/swagger)
 
 ## Visão geral da arquitetura
 
